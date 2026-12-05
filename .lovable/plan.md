@@ -1,52 +1,17 @@
+# CartSwift multi-page website
 
-# Smart Rewards Ecosystem — Recommended Build Plan
+## What will change
+- Keep `/` as a concise CartSwift overview with clear links into shopping and community features.
+- Move the homepage’s major tabs into dedicated routes: `/shop`, `/community`, `/deals`, `/loyalty`, and `/refer`; add useful `/about` and `/contact` pages based on the existing marketplace and support experience.
+- Add a shared, accessible top navigation and multi-column footer for public pages, plus scroll-to-top behavior and a clean not-found page.
+- Give each public page its own heading and SEO title, description, Open Graph data, and canonical URL. Keep existing account, checkout, seller, and admin destinations working.
+- Update the existing sitemap and robots files to describe the public, indexable pages only, preserving the current sitemap mechanism and valid crawler rules.
 
-The full spec is large. I recommend building it in **3 phases**, shipping each so you can test before the next. This keeps things stable and lets us fix issues before piling on more surface area.
+## Technical approach
+- Use the existing React Router setup and CartSwift design tokens; keep current shopping, feed, rewards, and referral components and their data behavior.
+- Add public pages and a shared site layout, centralize route-aware head metadata, and maintain the existing static `public/sitemap.xml` rather than introducing a generator.
+- Validate navigation, top-of-page behavior, unknown routes, mobile layout, and SEO tags in the running preview.
 
----
-
-## Phase 1 — Foundation + Customer Flow (this turn)
-
-**What you'll get after this turn:**
-- Elegant reward popup on new-visitor entry (fires after ~15s, once per device)
-- AI-generated reward: personalized product image + name + price + FREE badge + 48h countdown
-- Full-screen "Claim My Reward" experience with description, FAQ, rules, agreement checkbox
-- Delivery info checkout (name, email, phone, address, city, state, postal, instructions)
-- Paystack payment (test mode) + server-side verification
-- Confetti celebration page with order number + tracking
-- Auto-unlock **3 AI-generated bonus rewards** page with "Purchase All Together"
-- Recipient selector (Same address / Send to someone else + relationship + recipient details)
-- Second Paystack checkout for bundled bonus rewards
-
-**Technical bits (for reference):**
-- New tables: `reward_campaigns`, `reward_claims`, `reward_bonus_bundles`, `reward_recipients`
-- Edge functions: `generate-reward-campaign` (Lovable AI + gpt-image-2), `generate-bonus-rewards`, `paystack-initialize`, `paystack-verify`
-- Secrets needed from you: `PAYSTACK_SECRET_KEY`, `PAYSTACK_PUBLIC_KEY` (I'll prompt you)
-- AI: Lovable AI Gateway for copy (`google/gemini-2.5-flash`) + image gen (`openai/gpt-image-2`)
-- Images cached to `item-images` bucket to avoid regenerating on every view
-
----
-
-## Phase 2 — Admin Dashboard (next turn)
-
-- Campaigns CRUD (create, edit, duplicate, pause, schedule, disable)
-- Reward pools, rarity tiers, shipping/processing fees, max claims, geo restrictions
-- Complementary product mapping rules
-- Inventory sync toggle
-- Seasonal campaign scheduling
-
-## Phase 3 — Intelligence + Analytics (turn after)
-
-- Personalization from `browsing_history` + past orders + category views + gender inference
-- Analytics dashboard: conversions, revenue, AI performance, abandoned funnels, AOV, repeat rate
-- Admin business rules engine for AI recommendations
-
----
-
-## What I need from you before starting Phase 1
-
-1. **Paystack keys** — I'll trigger a secret prompt for `PAYSTACK_SECRET_KEY` and `PAYSTACK_PUBLIC_KEY`. Get them from your Paystack dashboard → Settings → API Keys (start with **test keys**).
-2. **Shipping fee default** — a single default in NGN/USD I should use until Phase 2 admin config exists? (e.g., ₦2,500 or $5)
-3. **Currency** — Paystack default is NGN. Use NGN, or NGN + USD?
-
-Reply "go" with those 3 answers and I'll build Phase 1 end-to-end.
+## Not included
+- No changes to checkout, payment, authentication, seller, reward, or database behavior.
+- Because this project is a static React SPA, page-specific metadata updates after the page loads; social preview crawlers that do not run JavaScript still receive the sitewide tags in `index.html`.
