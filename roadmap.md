@@ -11,3 +11,4 @@
 - [ ] Add a shared public navigation and multi-column footer, scroll-to-top behavior, and a clean unknown-route page while preserving existing app flows.
 - [ ] Add route-specific titles, descriptions, Open Graph and canonical tags; refresh the public sitemap and robots files without changing the existing sitemap mechanism.
 - [ ] Verify public routes, mobile layout, metadata, sitemap, robots, and the unknown-route experience in preview.
+- [ ] Diagnose and fix the reported admin product creation and AI failures using current app logs and the actual failing flow.
